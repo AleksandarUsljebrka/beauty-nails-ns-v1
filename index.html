@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nokti Novi Sad - izlivanje i gel lak u centru</title>
+  <meta name="description" content="Izlivanje, gel lak, rubber baza i korekcija tuđeg rada u centru Novog Sada. Gel lak 1.800 dinara. Termin zakazuješ porukom na Instagramu.">
+  <meta name="theme-color" content="#F8F4EF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nokti Novi Sad - izlivanje i gel lak u centru">
+  <meta property="og:description" content="Izlivanje, gel lak, rubber baza i korekcija tuđeg rada. Termin zakazuješ porukom na Instagramu.">
+  <meta property="og:image" content="img/hero-crveni-saten.jpg">
+  <link rel="icon" href="img/ikonica.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero-crveni-saten.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NailSalon",
+    "name": "Nokti Novi Sad",
+    "alternateName": "beauty nails & ns",
+    "image": "img/hero-crveni-saten.jpg",
+    "address": { "@type": "PostalAddress", "addressLocality": "Novi Sad", "addressCountry": "RS" },
+    "priceRange": "1.000-2.800 RSD",
+    "sameAs": ["https://www.instagram.com/beautynaiilsns/"]
+  }
+  </script>
+
+  <style>
+    /* =========================================================
+       Tokeni
+       ========================================================= */
+    :root {
+      --bg: #F8F4EF;
+      --surface: #F0E9E1;
+      --card: #FFFDFA;
+      --ink: #1B1714;
+      --muted: #6A605A;
+      --line: #E3D9CF;
+      --accent: #9E1B2C;
+      --accent-hover: #82131F;
+
+      --font-display: "Newsreader", Georgia, serif;
+      --font-text: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      --text: 1.0625rem;
+      --h1: clamp(3.5rem, 8.6vw, 7.75rem);
+      --h2: clamp(2.5rem, 5vw, 4.25rem);
+
+      --wrap: 1100px;
+      --gutter: clamp(20px, 5vw, 40px);
+      --section: clamp(80px, 10vw, 128px);
+      --radius: 4px;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @media (min-width: 768px) {
+      :root { --text: 1.125rem; }
+    }
+
+    /* =========================================================
+       Osnova
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-text);
+      font-size: var(--text);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, video { display: block; max-width: 100%; height: auto; }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    h1 { font-size: var(--h1); }
+    h2 { font-size: var(--h2); }
+    h1 em, h2 em { font-style: italic; color: var(--accent); }
+
+    p { margin: 0 0 1em; max-width: 60ch; text-wrap: pretty; }
+    p:last-child { margin-bottom: 0; }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--wrap) + var(--gutter) * 2);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section { padding-block: var(--section); border-top: 1px solid var(--line); }
+    .section--surface { background: var(--surface); border-top: 0; }
+
+    .lead { font-size: 1.1875rem; line-height: 1.55; }
+    .muted { color: var(--muted); }
+
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 50;
+      padding: 10px 14px; border-radius: var(--radius);
+      background: var(--ink); color: #fff;
+    }
+    .skip:focus { top: 12px; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* =========================================================
+       Dugme, link, ikone
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-text);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 200ms ease, transform 160ms var(--ease-out);
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; transition: transform 200ms var(--ease-out); }
+    .btn:active { transform: scale(0.97); }
+    .btn--small { min-height: 44px; padding: 10px 18px; font-size: 0.9375rem; }
+
+    .link {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: none;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+      padding-bottom: 2px;
+      transition: background-size 260ms var(--ease-out);
+    }
+
+    .icon { width: 22px; height: 22px; flex: none; color: var(--accent); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--accent-hover); }
+      .btn:hover svg { transform: translateX(3px); }
+      .link:hover { background-size: 0 1px; background-position: 100% 100%; }
+      .photo:hover img,
+      .photo:hover video { transform: scale(1.03); }
+    }
+
+    /* =========================================================
+       Slike
+       ========================================================= */
+    .photo { position: relative; overflow: hidden; margin: 0; background: var(--surface); }
+    .photo img,
+    .photo video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 700ms var(--ease-out);
+    }
+
+    /* =========================================================
+       Zaglavlje
+       ========================================================= */
+    .header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      padding-block: 12px;
+    }
+    .nav { display: flex; align-items: center; gap: 36px; }
+    .nav a:not(.btn) {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding-block: 8px;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+      transition: background-size 260ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .nav a:not(.btn):hover { background-size: 100% 1px; }
+    }
+
+    /* =========================================================
+       Hero: veliki naslov preko cele širine, ispod tekst i dve fotografije
+       ========================================================= */
+    .hero { padding-block: clamp(24px, 4vw, 48px) clamp(56px, 7vw, 96px); }
+    .hero h1 { margin-bottom: clamp(28px, 3.5vw, 44px); font-size: clamp(3.5rem, 8.2vw, 7.5rem); }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 4fr 4fr 4fr;
+      gap: clamp(16px, 2vw, 24px);
+      align-items: start;
+    }
+    .hero__text { align-self: start; padding-right: clamp(0px, 2vw, 24px); }
+    .hero__text .lead { margin-bottom: 32px; }
+    .hero .photo { aspect-ratio: 4 / 5; }
+    .hero .photo--low { margin-top: clamp(32px, 4vw, 56px); }
+    .hero .photo img { object-position: 50% 50%; }
+    .hero .photo--low img { object-position: 40% 30%; }
+
+    /* Desktop: obe slike cele staju u prvi ekran, i na niskim laptop ekranima.
+       Visina = ekran - zaglavlje - razmak - dva reda naslova - razmak - vazduh na dnu. */
+    @media (min-width: 1024px) {
+      .hero {
+        --hero-pad: 32px;
+        --h1-size: max(3.5rem, min(8.2vw, 7.5rem, 14vh));
+        --h1-gap: 40px;
+        --step: 56px;
+        --photo-h: clamp(300px, calc(100vh - 76px - var(--hero-pad) - var(--h1-size) * 1.96 - var(--h1-gap) - 28px), 560px);
+        padding-top: var(--hero-pad);
+      }
+      @supports (height: 100svh) {
+        .hero {
+          --h1-size: max(3.5rem, min(8.2vw, 7.5rem, 14svh));
+          --photo-h: clamp(300px, calc(100svh - 76px - var(--hero-pad) - var(--h1-size) * 1.96 - var(--h1-gap) - 28px), 560px);
+        }
+      }
+      .hero h1 { font-size: var(--h1-size); margin-bottom: var(--h1-gap); }
+      .hero__grid { align-items: start; }
+      .hero .photo { aspect-ratio: auto; height: var(--photo-h); }
+      .hero .photo--low { margin-top: var(--step); height: var(--photo-h); }
+    }
+
+    .facts-row {
+      list-style: none;
+      margin: 32px 0 0;
+      padding: 24px 0 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+      font-size: 0.9375rem;
+    }
+    .facts-row li { display: flex; align-items: center; gap: 12px; }
+    .facts-row .icon { width: 20px; height: 20px; }
+
+    /* Ulaz hero-a, jednom na učitavanju */
+    .hero [data-enter] {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: enter 800ms var(--ease-out) forwards;
+    }
+    .hero [data-enter="2"] { animation-delay: 90ms; }
+    .hero [data-enter="3"] { animation-delay: 180ms; }
+    .hero .photo[data-unveil] {
+      clip-path: inset(100% 0 0 0);
+      animation: unveil 1100ms var(--ease-out) forwards;
+      animation-delay: 150ms;
+    }
+    .hero .photo[data-unveil="2"] { animation-delay: 280ms; }
+    @keyframes enter { to { opacity: 1; transform: none; } }
+    @keyframes unveil { to { clip-path: inset(0 0 0 0); } }
+
+    /* =========================================================
+       Tekst + slika
+       ========================================================= */
+    .split {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: clamp(40px, 7vw, 96px);
+      align-items: center;
+    }
+    .split h2 { margin-bottom: 32px; }
+    .split .photo { aspect-ratio: 4 / 5; }
+    .split--reverse { grid-template-columns: 6fr 5fr; }
+
+    /* Pre / posle */
+    .compare-head { margin-bottom: 48px; }
+    .compare-head h2 { margin-bottom: 28px; max-width: 14ch; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 2vw, 24px); }
+    .compare .photo { aspect-ratio: 1; }
+
+    /* =========================================================
+       Galerija
+       ========================================================= */
+    .gallery-head { margin-bottom: 48px; }
+    .gallery-more { margin: 32px 0 0; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 1fr;
+      grid-auto-flow: dense;
+      gap: clamp(8px, 1.4vw, 16px);
+    }
+    .gallery .photo { aspect-ratio: 1; }
+    .gallery .tall { grid-row: span 2; aspect-ratio: auto; }
+
+    /* Otkrivanje pri skrolu */
+    .js [data-reveal] {
+      clip-path: inset(14% 0 0 0);
+      opacity: 0;
+      transition: clip-path 1000ms var(--ease-out), opacity 700ms ease;
+    }
+    .js [data-reveal].is-in { clip-path: inset(0 0 0 0); opacity: 1; }
+
+    /* =========================================================
+       Benefiti
+       ========================================================= */
+    .benefits-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); margin-bottom: 56px; align-items: end; }
+    .benefit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--ink);
+    }
+    .benefit-list li {
+      padding: 28px 24px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.625rem;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    .benefit-list li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+    .benefit-list .icon { width: 28px; height: 28px; margin-bottom: 20px; }
+
+    /* =========================================================
+       Obuka
+       ========================================================= */
+    .training-photos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.4vw, 16px); align-items: start; }
+    .training-photos .photo { aspect-ratio: 9 / 14; }
+    .training-photos .photo:last-child { margin-top: clamp(32px, 5vw, 64px); }
+
+    /* =========================================================
+       Utisci
+       ========================================================= */
+    .quotes-title { margin-bottom: 56px; max-width: 14ch; }
+    .proof { padding-block: clamp(64px, 8vw, 104px); border-top: 1px solid var(--line); }
+    .quote-main { margin: 0; }
+    .quote-main figcaption { margin-top: 24px; }
+    .quote-main blockquote {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.6vw, 3.75rem);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      max-width: 26ch;
+      text-wrap: balance;
+    }
+    .quote-main blockquote::before { content: "„"; color: var(--accent); }
+    .quote-main blockquote::after { content: "“"; color: var(--accent); }
+    .quotes { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+    .quotes figure {
+      margin: 0;
+      padding: 28px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .quotes figure + figure { padding-left: 24px; border-left: 1px solid var(--line); }
+    .quotes blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
+    figcaption { font-size: 0.9375rem; font-weight: 500; }
+    figcaption span { display: block; font-weight: 400; color: var(--muted); }
+
+    /* =========================================================
+       Cenovnik
+       ========================================================= */
+    .prices { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 96px); align-items: start; }
+    .prices h2 { margin-bottom: 28px; }
+    .prices__intro .btn { margin-top: 32px; }
+    .price-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+    .price-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 4px 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-list .name { font-family: var(--font-display); font-size: 1.875rem; font-weight: 500; line-height: 1.1; }
+    .price-list .amount { font-family: var(--font-display); font-size: 1.875rem; font-weight: 500; white-space: nowrap; }
+    .price-list .amount small { font-family: var(--font-text); font-size: 0.875rem; color: var(--muted); margin-left: 4px; }
+    .price-list .desc { grid-column: 1 / -1; font-size: 0.9375rem; color: var(--muted); }
+    .extras-title { margin: 48px 0 4px; font-family: var(--font-text); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+    .extras { list-style: none; margin: 0; padding: 0; }
+    .extras li {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 1rem;
+    }
+    .extras li span:last-child { font-weight: 500; white-space: nowrap; }
+
+    /* =========================================================
+       Lokacija
+       ========================================================= */
+    .place__name {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 500;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      margin: 0 0 40px;
+    }
+    .place__name span { display: block; white-space: nowrap; }
+    .facts { margin: 0; border-top: 1px solid var(--ink); max-width: 480px; }
+    .facts div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .facts dt { font-weight: 500; }
+    .facts dd { margin: 0; }
+
+    /* =========================================================
+       Završni poziv: fotografija i kartica preko nje
+       ========================================================= */
+    .final { padding-block: var(--section); border-top: 1px solid var(--line); }
+    .final__grid { display: grid; grid-template-columns: 5fr 7fr; align-items: center; }
+    .final .photo { aspect-ratio: 4 / 5; grid-column: 1 / 2; grid-row: 1; }
+    .final .photo img { object-position: 50% 40%; }
+    .final__card {
+      grid-column: 2 / 3;
+      grid-row: 1;
+      margin-left: clamp(-120px, -8vw, -48px);
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: clamp(32px, 5vw, 64px);
+    }
+    .final__card h2 { margin-bottom: 24px; max-width: 12ch; }
+    .final__card .lead { margin-bottom: 32px; }
+    .final__card .facts-row { margin-top: 32px; }
+    .warning { margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+    .ps { margin-top: 20px; font-size: 1rem; }
+    .ps strong { font-weight: 600; }
+
+    /* =========================================================
+       Footer i traka za telefon
+       ========================================================= */
+    .footer { border-top: 1px solid var(--line); padding-block: 40px; font-size: 0.9375rem; color: var(--muted); }
+    .footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 32px; }
+    .footer .logo { color: var(--ink); font-size: 1.375rem; }
+    .footer .link { display: inline-block; }
+
+    .mobile-bar { display: none; }
+
+    /* =========================================================
+       Tablet
+       ========================================================= */
+    @media (max-width: 1023px) {
+      .hero__grid { grid-template-columns: 1fr 1fr; }
+      .hero__text { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; padding-right: 0; margin-bottom: 24px; }
+      .hero__text .facts-row { margin-top: 0; padding-top: 0; border-top: 0; align-content: start; }
+      .hero .photo--low { margin-top: 48px; }
+
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+
+      .benefit-list { grid-template-columns: 1fr 1fr; }
+      .benefit-list li { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+      .benefit-list li + li { padding-left: 0; border-left: 0; }
+      .benefit-list li:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
+
+      .quotes { grid-template-columns: 1fr 1fr; }
+      .quotes figure { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+      .quotes figure + figure { padding-left: 0; border-left: 0; }
+      .quotes figure:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
+    }
+
+    /* =========================================================
+       Telefon
+       ========================================================= */
+    @media (max-width: 767px) {
+      .nav a:not(.btn) { display: none; }
+
+      .hero { padding-top: 16px; }
+      .hero h1 { margin-bottom: 20px; }
+      .hero__text { display: block; margin-bottom: 24px; }
+      .hero__text .lead { margin-bottom: 24px; }
+      .hero__text .btn { width: 100%; }
+      .hero__text .facts-row { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+      .hero__grid { gap: 8px; }
+      .hero .photo { aspect-ratio: 1; }
+      .hero .photo--low { margin-top: 32px; }
+
+      .split,
+      .split--reverse,
+      .compare-head,
+      .benefits-head,
+      .prices,
+      .final__grid { grid-template-columns: 1fr; }
+
+      .split .photo { aspect-ratio: 1; order: -1; }
+      .split--reverse .photo { order: 0; }
+      .compare-head { margin-bottom: 32px; }
+      .compare-head h2 { margin-bottom: 20px; }
+      .benefits-head { gap: 16px; margin-bottom: 32px; }
+
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery .tall { grid-row: auto; aspect-ratio: 1; }
+
+      .benefit-list { grid-template-columns: 1fr; }
+      .benefit-list li,
+      .benefit-list li:nth-child(even) {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 20px 0;
+        border-left: 0;
+        font-size: 1.5rem;
+      }
+      .benefit-list .icon { margin-bottom: 0; }
+
+      .quote-main figcaption { margin-top: 20px; }
+      .quotes { grid-template-columns: 1fr; }
+      .quotes figure,
+      .quotes figure:nth-child(even) { padding: 28px 0; border-left: 0; }
+
+      .price-list .name,
+      .price-list .amount { font-size: 1.5rem; }
+      .prices__intro .btn { width: 100%; }
+
+      .facts div { grid-template-columns: 1fr; gap: 2px; }
+
+      .final .photo { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 5; }
+      .final__card { grid-column: 1; grid-row: 2; margin: -48px 8px 0; padding: 28px 20px; }
+      .final__card .btn { width: 100%; }
+
+      .footer { padding-bottom: calc(40px + 80px + env(safe-area-inset-bottom)); }
+
+      .mobile-bar {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+        background: var(--bg);
+        border-top: 1px solid var(--line);
+        transition: transform 260ms var(--ease-out);
+      }
+      .mobile-bar .btn { width: 100%; }
+      .js .mobile-bar { transform: translateY(110%); }
+      .js .mobile-bar.is-on { transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero [data-enter],
+      .hero .photo[data-unveil] { animation: none; opacity: 1; transform: none; clip-path: none; }
+      .js [data-reveal] { clip-path: none; transition: opacity 300ms ease; }
+      .photo img, .photo video, .btn svg { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+
+  <!--
+    Nokti Novi Sad (@beautynaiilsns) - sajt v1, 8. 12. 2026.
+    Sve brojke su sa Instagram profila (cenovnik od 1. 4. 2026, sertifikat, utisci).
+    Sve fotografije su radovi sa profila (objave i highlights).
+    Fali od klijentkinje: tačna adresa, radno vreme, telefon, ime za „O meni“,
+    pristanak klijentkinja za utiske, originalne slike u punoj rezoluciji.
+  -->
+
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="#" aria-label="beauty nails &amp; ns, početak">beauty nails &amp; ns</a>
+      <nav class="nav" aria-label="Glavna navigacija">
+        <a href="#radovi">Radovi</a>
+        <a href="#cene">Cene</a>
+        <a href="#utisci">Utisci</a>
+        <a class="btn btn--small" href="https://ig.me/m/beautynaiilsns" target="_blank" rel="noopener">Zakaži termin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sadrzaj">
+
+    <!-- Naslov, podnaslov, jedno dugme -->
+    <section class="hero" aria-labelledby="naslov">
+      <div class="wrap">
+        <h1 id="naslov" data-enter="1">Uredni nokti u&nbsp;centru <em>Novog&nbsp;Sada</em></h1>
+        <div class="hero__grid">
+          <div class="hero__text" data-enter="2">
+            <div>
+              <p class="lead">Izlivanje, gel lak, rubber baza i korekcija tuđeg rada. Termin dogovaraš porukom na&nbsp;Instagramu.</p>
+              <a class="btn" id="hero-cta" href="https://ig.me/m/beautynaiilsns" target="_blank" rel="noopener">
+                Zakaži termin u poruci
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <ul class="facts-row">
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Gel lak 1.800, izlivanje 2.800&nbsp;din</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.4z"/></svg>Hrom i ukrasi bez&nbsp;doplate</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Centar Novog&nbsp;Sada</li>
+            </ul>
+          </div>
+          <figure class="photo" data-unveil="1">
+            <img src="img/hero-crveni-saten.jpg" width="1179" height="1468" fetchpriority="high" alt="Kratki crveni nokti izbliza, na belom satenu">
+          </figure>
+          <figure class="photo photo--low" data-unveil="2">
+            <img src="img/hero-crveni-sukulent.jpg" width="1200" height="1200" alt="Crveni gel lak, ruka pored sukulenta u beloj saksiji">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dokaz odmah posle hero-a: najjači utisak -->
+    <section class="proof" aria-label="Utisak klijentkinje">
+      <div class="wrap">
+        <figure class="quote-main" data-reveal>
+          <blockquote>Prosli nisu mrdnuli, bukvalno se nisu makli 4 nedelje dok nisam dosla na&nbsp;korekciju.</blockquote>
+          <figcaption>Klijentkinja <span>poruka na Instagramu, februar&nbsp;2026.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="section" aria-labelledby="problem">
+      <div class="wrap split">
+        <figure class="photo" data-reveal>
+          <img src="img/nokti-pre-tretmana.jpg" width="900" height="1600" loading="lazy" alt="Oštećeni nokti sa ostacima starog materijala, pre tretmana">
+        </figure>
+        <div>
+          <h2 id="problem">Kad se gel odigne pre sledećeg <em>termina</em></h2>
+          <p>Prvo primetiš malu ivicu kod zanoktice. Zakači se za kosu, za džemper, za najlonke.</p>
+          <p>Onda ispod uđe voda i nokat počne da puca. Do sledećeg termina kriješ ruke na slikama i čačkaš tu ivicu.</p>
+          <p class="muted">Ovako su izgledali nokti jedne klijentkinje pre izlivanja.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rešenje -->
+    <section class="section" aria-labelledby="korekcija">
+      <div class="wrap">
+        <div class="compare-head">
+          <h2 id="korekcija">Popravljam tuđ rad, <em>od početka</em></h2>
+          <div>
+            <p>Dođeš sa noktima iz drugog salona, kakvi god da su. Skinem stari gel, sredim nokat i zanoktice i radim novi sloj.</p>
+            <p>Levo su nokti sa kojima je klijentkinja došla, desno isti nokti posle korekcije. Ako treba da skinem tuđ gel, doplaćuješ 800 dinara uz cenu usluge koju&nbsp;biraš.</p>
+          </div>
+        </div>
+        <div class="compare">
+          <figure class="photo" data-reveal>
+            <img src="img/korekcija-pre.jpg" width="1000" height="1000" loading="lazy" alt="Pre: dugi izrasli nude nokti iz drugog salona">
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/korekcija-posle.jpg" width="1000" height="1000" loading="lazy" alt="Posle: kratki bordo nokti posle korekcije">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dokazi: radovi -->
+    <section class="section" id="radovi" aria-labelledby="radovi-naslov">
+      <div class="wrap">
+        <div class="gallery-head">
+          <h2 id="radovi-naslov">Nokti posle&nbsp;<em>termina</em></h2>
+        </div>
+        <div class="gallery">
+          <figure class="photo tall" data-reveal>
+            <img src="img/izlivanje-nude-ruze.jpg" width="900" height="1600" loading="lazy" alt="Izliveni nude nokti sa šljokicama pored buketa belih ruža">
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/lila-saten.jpg" width="900" height="900" loading="lazy" alt="Lila nokti sa šljokicama na belom satenu">
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/nude-ukrasi-farmerke.jpg" width="1179" height="1174" loading="lazy" alt="Nude izliveni nokti sa zlatnim ukrasima, ruka na farmerkama">
+          </figure>
+          <figure class="photo tall" data-reveal>
+            <video src="img/izlivanje.mp4" poster="img/izlivanje-nude-badem.jpg" muted loop playsinline preload="none" aria-label="Kratak video izlivenih noktiju"></video>
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/kratki-nude-obe-ruke.jpg" width="900" height="900" loading="lazy" alt="Kratki uredni nude nokti na obe ruke">
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/izlivanje-ukrasi.jpg" width="900" height="1600" loading="lazy" alt="Izliveni nude nokti sa ukrasima">
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/gel-lak-maslinasti.jpg" width="900" height="900" loading="lazy" alt="Maslinasti gel lak, ruka sa belim ružama">
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/french-crni.jpg" width="900" height="900" loading="lazy" alt="French nokti i jedan crni nokat">
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/prirodni-nude.jpg" width="900" height="900" loading="lazy" alt="Prirodni nude nokti sa sjajem">
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/izlivanje-nude-badem.jpg" width="640" height="1136" loading="lazy" alt="Nude izliveni nokti u obliku badema">
+          </figure>
+        </div>
+        <p class="gallery-more"><a class="link" href="https://www.instagram.com/beautynaiilsns/" target="_blank" rel="noopener">Svi radovi na @beautynaiilsns</a></p>
+      </div>
+    </section>
+
+    <!-- Benefiti -->
+    <section class="section" aria-labelledby="benefiti">
+      <div class="wrap">
+        <div class="benefits-head">
+          <h2 id="benefiti">Šta dobijaš uz svaki <em>termin</em></h2>
+        </div>
+        <ul class="benefit-list">
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.4z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+            <span>Hrom i ukrase ne plaćaš&nbsp;posebno.</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2.2-1.8 3-3.5 3H16a2 2 0 0 0-1.4 3.4A1.6 1.6 0 0 1 12 21z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
+            <span>Boju biraš sa palete, uživo.</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21V9a4 4 0 0 1 8 0v12"/><path d="M8 9.5c1.2 1 2.5 1.5 4 1.5s2.8-.5 4-1.5"/></svg>
+            <span>French je samo 200 dinara&nbsp;više.</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            <span>Termin dogovaraš porukom, bez&nbsp;poziva.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Kredibilitet -->
+    <section class="section" aria-labelledby="obuka">
+      <div class="wrap split split--reverse">
+        <div>
+          <h2 id="obuka">Sertifikat sa obuke u&nbsp;<em>Beogradu</em></h2>
+          <p>U januaru 2026. završila sam obuku kod Teodore Rekić u studiju Reflection of Art u Beogradu. Na profilu piše Certified Nail Artist, a sertifikat je na slici.</p>
+          <p>Radim sa NeoNail i Only Nails gelovima i lakovima, i sa Staleks Pro turpijama i makazama.</p>
+          <p>Profil sa radovima vodim od jula 2025. Tamo je svaki rad sa&nbsp;datumom.</p>
+        </div>
+        <div class="training-photos">
+          <figure class="photo" data-reveal>
+            <img src="img/sertifikat.jpg" width="900" height="1600" loading="lazy" alt="Sertifikat sa obuke i ruka sa french noktima">
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="img/oprema.jpg" width="750" height="1334" loading="lazy" alt="Staleks Pro turpije i makaze, posuda za instrumente">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dokazi: utisci -->
+    <section class="section section--surface" id="utisci" aria-labelledby="utisci-naslov">
+      <div class="wrap">
+        <h2 id="utisci-naslov" class="quotes-title">Šta kažu devojke posle <em>termina</em></h2>
+
+        <div class="quotes">
+          <figure>
+            <blockquote>Nokti su savrseni. Od boje, do rada. Jako mi je drago sto sam naisla na tvoj profil.</blockquote>
+            <figcaption>Rada M. <span>poruka, februar&nbsp;2026.</span></figcaption>
+          </figure>
+          <figure>
+            <blockquote>Savršeno prirodno uredni nokti.</blockquote>
+            <figcaption>Jovana <span>Instagram priča, februar&nbsp;2026.</span></figcaption>
+          </figure>
+          <figure>
+            <blockquote>Ovakve divne princess noktiće u Novom Sadu možete uraditi kod&nbsp;@beautynaiilsns.</blockquote>
+            <figcaption>Ana <span>Instagram priča, decembar&nbsp;2025.</span></figcaption>
+          </figure>
+          <figure>
+            <blockquote>Sve preporuke za ovu&nbsp;devojku.</blockquote>
+            <figcaption>Sanja <span>Instagram priča, septembar&nbsp;2025.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ponuda: cenovnik -->
+    <section class="section" id="cene" aria-labelledby="cene-naslov">
+      <div class="wrap prices">
+        <div class="prices__intro">
+          <h2 id="cene-naslov">Cenovnik</h2>
+          <p>Cene su u dinarima i važe od 1. aprila&nbsp;2026.</p>
+          <a class="btn" href="https://ig.me/m/beautynaiilsns" target="_blank" rel="noopener">
+            Zakaži termin u poruci
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div>
+          <ul class="price-list">
+            <li><span class="name">Manikir</span><span class="amount">1.000<small>din</small></span><span class="desc">Klasičan manikir: sredim zanoktice i&nbsp;nokte.</span></li>
+            <li><span class="name">Gel lak</span><span class="amount">1.800<small>din</small></span></li>
+            <li><span class="name">Rubber baza</span><span class="amount">2.000<small>din</small></span></li>
+            <li><span class="name">Gel ojačavanje</span><span class="amount">2.200<small>din</small></span></li>
+            <li><span class="name">Izlivanje</span><span class="amount">2.800<small>din</small></span></li>
+          </ul>
+          <h3 class="extras-title">Doplata</h3>
+          <ul class="extras">
+            <li><span>Korekcija tuđeg rada, skidanje gela</span><span>800 din</span></li>
+            <li><span>Korekcija nokta</span><span>200 din</span></li>
+            <li><span>French</span><span>200 din</span></li>
+            <li><span>Detalji, hrom i ukrasi</span><span>bez doplate</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokacija -->
+    <section class="section" aria-labelledby="lokacija">
+      <div class="wrap split">
+        <figure class="photo" data-reveal>
+          <img src="img/studio-bele-ruze.jpg" width="1179" height="2096" loading="lazy" alt="Kutak salona sa belim ružama u vazi">
+        </figure>
+        <div>
+          <h2 id="lokacija" class="place__name"><span>Novi&nbsp;Sad,</span> <em>centar</em></h2>
+          <dl class="facts">
+            <div><dt>Gde</dt><dd>Centar Novog Sada. Za tačnu adresu piši u&nbsp;poruci.</dd></div>
+            <div><dt>Termin</dt><dd>Poruka na&nbsp;Instagramu,<br><a class="link" href="https://ig.me/m/beautynaiilsns" target="_blank" rel="noopener">@beautynaiilsns</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poziv, upozorenje, P.S. -->
+    <section class="final" aria-labelledby="zakazi">
+      <div class="wrap final__grid">
+        <figure class="photo" data-reveal>
+          <img src="img/crveni-farmerke.jpg" width="1179" height="1700" loading="lazy" alt="Crveni izliveni nokti, obe ruke">
+        </figure>
+        <div class="final__card">
+          <h2 id="zakazi">Javi se porukom i&nbsp;<em>dogovori&nbsp;termin</em></h2>
+          <p class="lead">Dugme otvara razgovor sa @beautynaiilsns na Instagramu. Napiši koju uslugu želiš i koji dan ti&nbsp;odgovara.</p>
+          <a class="btn" href="https://ig.me/m/beautynaiilsns" target="_blank" rel="noopener">
+            Zakaži termin u poruci
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="warning">Ako sve ostaviš kako jeste, za šest meseci ćeš i dalje lepiti odignute nokte pred svaki&nbsp;izlazak.</p>
+          <p class="ps"><strong>P.S.</strong> Gel lak je 1.800 dinara, a hrom i ukrasi idu bez doplate. <a class="link" href="https://ig.me/m/beautynaiilsns" target="_blank" rel="noopener">Pošalji poruku i zakaži prvi&nbsp;termin</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span class="logo">beauty nails &amp; ns</span>
+      <span>Nokti Novi Sad, centar. <a class="link" href="https://www.instagram.com/beautynaiilsns/" target="_blank" rel="noopener">Instagram</a></span>
+      <span>&copy; 2026</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" id="mobile-bar">
+    <a class="btn" href="https://ig.me/m/beautynaiilsns" target="_blank" rel="noopener">Zakaži termin u poruci</a>
+  </div>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var bar = document.getElementById('mobile-bar');
+
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+        bar.classList.add('is-on');
+        return;
+      }
+
+      // Slike se otkrivaju jednom, jedna za drugom
+      var revealIO = new IntersectionObserver(function (entries) {
+        var i = 0;
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.style.transitionDelay = reduce ? '0ms' : (i++ * 70) + 'ms';
+          e.target.classList.add('is-in');
+          revealIO.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach(function (el) { revealIO.observe(el); });
+
+      // Video ide samo dok je na ekranu
+      var videoIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !reduce) { e.target.play().catch(function () {}); }
+          else { e.target.pause(); }
+        });
+      }, { threshold: 0.25 });
+      document.querySelectorAll('video').forEach(function (v) { videoIO.observe(v); });
+
+      // Traka na telefonu se pojavi kad dugme iz hero-a izađe sa ekrana
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        bar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0);
+      }).observe(document.getElementById('hero-cta'));
+    })();
+  </script>
+</body>
+</html>
